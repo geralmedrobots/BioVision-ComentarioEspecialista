@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.biovision_backups/
+*.json.lock
+*.biovision-txn.json
+*.biovision-audit-pending.json
+*.jsonl.head
+.venv/
+
+# Ficheiros locais e arquivos de distribuição
+/.idea/
+/*.zip
+/*.lnk
+/ja_comentado.txt

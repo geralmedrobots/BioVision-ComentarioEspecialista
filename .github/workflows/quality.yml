@@ -1,0 +1,65 @@
+name: Qualidade BioVision
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Instalar aplicação e ferramentas de desenvolvimento
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.lock
+          python -m pip install --no-deps -e .
+      - name: Verificar lint e formatação
+        run: |
+          python -m ruff check .
+          python -m ruff format --check .
+      - name: Verificar tipos
+        run: python -m mypy .
+      - name: Preparar o ecrã virtual no Ubuntu
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth
+      - name: Executar regressões
+        run: python -m pytest -v
+      - name: Validar o fluxo gráfico em Xvfb
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          export BIOVISION_EXIGIR_ECRA=1
+          for size in 1280x720 1366x768 1920x1080 2560x1440 3840x2160; do
+            BIOVISION_GEOMETRIA="$size" xvfb-run -a -s "-screen 0 ${size}x24" \
+              python -m pytest -q tests/test_desktop_workflow.py
+          done
+      - name: Executar testes com cobertura
+        if: runner.os == 'Windows'
+        env:
+          BIOVISION_EXIGIR_ECRA: "1"
+        run: python -m pytest --cov --cov-report=term-missing --cov-report=xml --cov-fail-under=90
+      - name: Executar testes com cobertura em Xvfb
+        if: runner.os == 'Linux'
+        env:
+          BIOVISION_EXIGIR_ECRA: "1"
+        run: xvfb-run -a python -m pytest --cov --cov-report=term-missing --cov-report=xml --cov-fail-under=90
+      - name: Análise estática de segurança
+        run: python -m bandit -ll -r controllers core security services views assets ComentarioEspecialista.py
+      - name: Auditar dependências
+        run: |
+          python -m pip_audit -r requirements.txt
+          python -m pip_audit -r requirements-dev.lock
+      - name: Verificar construção do pacote
+        run: python -m build
+      - name: Teste de arranque dos módulos
+        run: python -c "import ComentarioEspecialista, services.backup_service"

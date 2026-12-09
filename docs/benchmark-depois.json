@@ -1,0 +1,143 @@
+﻿{
+  "plataforma": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "dependencias": {
+    "Pillow": "10.2.0",
+    "OpenCV": "4.6.0",
+    "NumPy": "1.26.4"
+  },
+  "importacao_ms": 720.161,
+  "versao": "0.6.0.dev0",
+  "colecoes": {
+    "10": {
+      "enumeracao_e_indice": {
+        "mediana_ms": 0.069,
+        "cpu_mediana_ms": 0.07
+      },
+      "primeira_associacao": {
+        "mediana_ms": 26.065,
+        "cpu_mediana_ms": 2.955
+      },
+      "primeira_miniatura_descodificada": {
+        "mediana_ms": 11.262,
+        "cpu_mediana_ms": 11.267
+      }
+    },
+    "100": {
+      "enumeracao_e_indice": {
+        "mediana_ms": 0.775,
+        "cpu_mediana_ms": 0.777
+      },
+      "primeira_associacao": {
+        "mediana_ms": 39.258,
+        "cpu_mediana_ms": 31.382
+      },
+      "primeira_miniatura_descodificada": {
+        "mediana_ms": 10.235,
+        "cpu_mediana_ms": 10.24
+      }
+    },
+    "500": {
+      "enumeracao_e_indice": {
+        "mediana_ms": 5.013,
+        "cpu_mediana_ms": 5.019
+      },
+      "primeira_associacao": {
+        "mediana_ms": 214.319,
+        "cpu_mediana_ms": 201.133
+      },
+      "primeira_miniatura_descodificada": {
+        "mediana_ms": 15.013,
+        "cpu_mediana_ms": 15.018
+      }
+    },
+    "1000": {
+      "enumeracao_e_indice": {
+        "mediana_ms": 9.38,
+        "cpu_mediana_ms": 9.388
+      },
+      "primeira_associacao": {
+        "mediana_ms": 380.492,
+        "cpu_mediana_ms": 373.723
+      },
+      "primeira_miniatura_descodificada": {
+        "mediana_ms": 11.657,
+        "cpu_mediana_ms": 11.661
+      }
+    },
+    "5000": {
+      "enumeracao_e_indice": {
+        "mediana_ms": 56.385,
+        "cpu_mediana_ms": 56.361
+      },
+      "primeira_associacao": {
+        "mediana_ms": 1941.769,
+        "cpu_mediana_ms": 1925.351
+      },
+      "primeira_miniatura_descodificada": {
+        "mediana_ms": 9.144,
+        "cpu_mediana_ms": 9.147
+      }
+    }
+  },
+  "auditoria": {
+    "100": {
+      "verificacao_integral": {
+        "mediana_ms": 14.048,
+        "cpu_mediana_ms": 2.766
+      },
+      "acrescentar_apos_verificacao": {
+        "mediana_ms": 13.923,
+        "cpu_mediana_ms": 1.155
+      }
+    },
+    "1000": {
+      "verificacao_integral": {
+        "mediana_ms": 21.899,
+        "cpu_mediana_ms": 14.473
+      },
+      "acrescentar_apos_verificacao": {
+        "mediana_ms": 15.812,
+        "cpu_mediana_ms": 1.153
+      }
+    },
+    "10000": {
+      "verificacao_integral": {
+        "mediana_ms": 141.627,
+        "cpu_mediana_ms": 130.84
+      },
+      "acrescentar_apos_verificacao": {
+        "mediana_ms": 18.105,
+        "cpu_mediana_ms": 1.372
+      }
+    },
+    "100000": {
+      "verificacao_integral": {
+        "mediana_ms": 1428.401,
+        "cpu_mediana_ms": 1412.586
+      },
+      "acrescentar_apos_verificacao": {
+        "mediana_ms": 18.568,
+        "cpu_mediana_ms": 1.006
+      }
+    }
+  },
+  "jpeg_bytes": 288022,
+  "abertura_jpeg": {
+    "mediana_ms": 5.125,
+    "cpu_mediana_ms": 5.128
+  },
+  "viewport_4x": {
+    "mediana_ms": 32.398,
+    "cpu_mediana_ms": 32.405
+  },
+  "mascara_png": {
+    "mediana_ms": 82.218,
+    "cpu_mediana_ms": 82.23
+  },
+  "transacao_json_png": {
+    "mediana_ms": 45.495,
+    "cpu_mediana_ms": 9.109
+  },
+  "pico_rss_kib": 179792
+}

@@ -1,0 +1,4 @@
+include CHANGELOG.md requirements.txt requirements-dev.lock bv.bat run_biovision.sh
+recursive-include docs *.md *.json *.png
+recursive-include tests *.py
+recursive-include .github/workflows *.yml

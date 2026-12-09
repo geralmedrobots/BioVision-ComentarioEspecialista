@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "biovision-comentario-especialista"
+dynamic = ["version"]
+description = "Aplicação desktop BioVision para anotação clínica de imagens de feridas."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "Pillow==13.0.0",
+    "numpy==2.5.5",
+    "opencv-python==4.14.0.94",
+]
+
+[tool.setuptools]
+packages = ["controllers", "core", "security", "services", "views", "assets"]
+py-modules = ["ComentarioEspecialista"]
+
+[tool.setuptools.package-data]
+assets = ["*.jpg", "*.png"]
+
+[tool.setuptools.dynamic]
+version = {attr = "core.version.__version__"}
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
+    "bandit==1.9.4",
+    "pip-audit==2.10.1",
+    "build==1.6.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.coverage.run]
+source = ["ComentarioEspecialista", "controllers", "core", "security", "services", "views"]
+omit = ["tests/*", "build/*", "dist/*"]
+
+[tool.mypy]
+files = [
+    "ComentarioEspecialista.py",
+    "controllers",
+    "core",
+    "security",
+    "services",
+    "views",
+]
+exclude = ["build/", "dist/", "tests/"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["build", "dist", "*.egg-info"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
