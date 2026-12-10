@@ -20,3 +20,8 @@ dist/
 /*.zip
 /*.lnk
 /ja_comentado.txt
+credentials.json
+client_secret_*.json
+token.json
+tokens/
+.env

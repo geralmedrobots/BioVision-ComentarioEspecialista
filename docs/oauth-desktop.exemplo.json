@@ -1,0 +1,10 @@
+{
+  "installed": {
+    "project_id": "biovision-cloud",
+    "client_id": "SUBSTITUIR_PELO_ID_DO_CLIENTE",
+    "client_secret": "SUBSTITUIR_PELO_SEGREDO_DO_CLIENTE",
+    "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+    "token_uri": "https://oauth2.googleapis.com/token",
+    "redirect_uris": ["http://localhost"]
+  }
+}

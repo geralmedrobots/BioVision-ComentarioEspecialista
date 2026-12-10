@@ -25,6 +25,13 @@ assets = ["*.jpg", "*.png"]
 version = {attr = "core.version.__version__"}
 
 [project.optional-dependencies]
+drive = [
+    "google-api-python-client==2.204.0",
+    "google-auth==2.63.4",
+    "google-auth-oauthlib==1.5.0",
+    "google-auth-httplib2==0.4.4",
+    "keyring==25.7.0",
+]
 dev = [
     "pytest==9.2.0",
     "pytest-cov==7.1.0",

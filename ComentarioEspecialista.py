@@ -21,6 +21,7 @@ from controllers import (
     gallery_controller,
     session_controller,
 )
+from controllers.drive_startup import ligar_no_arranque
 from controllers.roi_editor import ROIEditorMixin
 from core.application_state import ROI_STAGES, ApplicationState
 from core.submission import PendingMaskSubmission as PendingMaskSubmission
@@ -275,6 +276,8 @@ class MainWindow(ROIEditorMixin, WindowWidgets):
         window,
         auth_service: AuthService,
         auth_session: AuthenticatedSession,
+        *,
+        ligar_drive: bool = False,
     ):
         # Setup window
         self.window = window
@@ -370,6 +373,8 @@ class MainWindow(ROIEditorMixin, WindowWidgets):
         # Start on camera scene
         self.regen_comentar()
         self._schedule_session_check()
+        if ligar_drive:
+            ligar_no_arranque(self.window, auth_session.username, Path(__file__).resolve().parent)
 
     def _record_audit_event(
         self,
@@ -494,7 +499,7 @@ def main() -> None:
         root.destroy()
         return
     root.deiconify()
-    MainWindow(root, auth_service, auth_session)
+    MainWindow(root, auth_service, auth_session, ligar_drive=True)
     root.mainloop()
 
 
